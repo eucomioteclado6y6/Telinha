@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', monospace; margin: 0; display: flex; flex-direction: column; align-items: center; }
+        h1 { text-shadow: 0 0 10px #00ff41; margin-top: 20px; }
+        #canvas-container { border: 2px solid #00ff41; box-shadow: 0 0 20px #00ff41; margin-top: 20px; width: 800px; height: 450px; background: black; }
+        img { width: 100%; height: 100%; }
+        .hud { margin-top: 20px; padding: 15px; border: 1px solid #333; width: 800px; }
+    </style>
+</head>
+<body>
+    <h1>SYSTEM MONITORING - ACCESS GRANTED</h1>
+    <div id="canvas-container">
+        <img id="screen-feed" src="" alt="Aguardando conexão...">
+    </div>
+    <div class="hud">
+        <p>[+] Status: ONLINE</p>
+        <p>[+] Target: CONNECTION_ESTABLISHED</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const screen = document.getElementById('screen-feed');
+        socket.on('frame', (data) => {
+            screen.src = 'data:image/jpeg;base64,' + data;
+        });
+    </script>
+</body>
+</html>
